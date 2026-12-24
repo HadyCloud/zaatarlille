@@ -1,14 +1,17 @@
 import MANIFEST from './manifest.json';
 import { CONFIG, PHOTOS } from './data.js';
 import { getStatus, groupDays, DAY_KEYS } from './hours.js';
+import { SENT_PHOTOS } from './menu.js';
 import { t, lang, time } from './i18n.js';
-import { esc } from './format.js';
+import { esc, translation } from './format.js';
 
 // In the single-file build, window.__ZA_ASSETS__ maps photo name → data URI (one size each).
 const INLINE = typeof window !== 'undefined' ? window.__ZA_ASSETS__ : null;
 
 export function imgSrc(name, w) {
   if (INLINE?.[name]) return INLINE[name];
+  const sent = SENT_PHOTOS[name];
+  if (sent) return w > 480 ? sent.large : sent.small;
   const m = MANIFEST[name];
   const widths = m.widths;
   const pick = w ? widths.find((x) => x >= w) || widths[widths.length - 1] : widths[0];
@@ -20,13 +23,21 @@ export function imgSrc(name, w) {
  */
 export function pic(name, { sizes = '100vw', cls = '', eager = false, priority = false, alt, pos, attrs = '' } = {}) {
   const m = MANIFEST[name];
+  const sent = SENT_PHOTOS[name];
   const photo = PHOTOS[name];
   const altText = alt ?? photo?.alt?.[lang()] ?? '';
   const src = imgSrc(name);
-  const srcset = INLINE?.[name] ? '' : m.widths.map((w) => `assets/img/${name}-${w}.webp ${w}w`).join(', ');
+  const files = sent ? [[480, sent.small], [1280, sent.large]] : m.widths.map((w) => [w, `assets/img/${name}-${w}.webp`]);
+  const srcset = INLINE?.[name] ? '' : files.map(([w, file]) => `${file} ${w}w`).join(', ');
   const position = pos ?? photo?.pos ?? '50% 50%';
-  return `<img src="${src}"${srcset ? ` srcset="${srcset}" sizes="${sizes}"` : ''} width="${m.w}" height="${m.h}" alt="${esc(altText)}"${
+  return `<img src="${src}"${srcset ? ` srcset="${srcset}" sizes="${sizes}"` : ''}${m ? ` width="${m.w}" height="${m.h}"` : ''} alt="${esc(altText)}"${
     eager ? '' : ' loading="lazy"'} decoding="async"${priority ? ' fetchpriority="high"' : ''} class="${cls}" style="object-position:${position}" ${attrs}>`;
+}
+
+// A text of the menu in the visitor's language, as HTML. Until it is translated, the French one, marked as French.
+export function menuHtml(text) {
+  const own = translation(text, lang());
+  return own === undefined ? `<span lang="fr" dir="ltr">${esc(text.fr)}</span>` : esc(own);
 }
 
 export const links = {

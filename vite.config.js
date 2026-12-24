@@ -1,9 +1,15 @@
+import './scripts/check-carte.mjs';
 import { defineConfig } from 'vite';
-import { CONFIG, MENU } from './src/data.js';
+import { CONFIG } from './src/data.js';
+import { MENU } from './src/menu.js';
 
 const DAY = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
 
-// Structured data built from src/data.js so prices and hours have one source of truth.
+const offer = ({ label, amount }) => ({
+  '@type': 'Offer', ...(label && { name: label.fr }), price: (amount / 100).toFixed(2), priceCurrency: 'EUR',
+});
+
+// Structured data built from the menu and src/data.js so prices and hours have one source of truth.
 function jsonLd() {
   const base = CONFIG.siteUrl.replace(/\/$/, '');
   const abs = (p) => (base ? `${base}/${p}` : p);
@@ -48,9 +54,9 @@ function jsonLd() {
         name: [s.pre, s.title, s.post].filter(Boolean).join(' '),
         hasMenuItem: s.items.map((i) => ({
           '@type': 'MenuItem',
-          name: `${s.itemPrefix}${i.name}`.trim(),
+          name: `${s.itemPrefix}${i.name.fr}`.trim(),
           ...(i.veg && { suitableForDiet: 'https://schema.org/VegetarianDiet' }),
-          offers: { '@type': 'Offer', price: i.price.toFixed(2), priceCurrency: 'EUR' },
+          ...(i.prices.length && { offers: i.prices.length > 1 ? i.prices.map(offer) : offer(i.prices[0]) }),
         })),
       })),
     },
@@ -58,7 +64,8 @@ function jsonLd() {
   if (CONFIG.GOOGLE_RATING) {
     data.aggregateRating = { '@type': 'AggregateRating', ratingValue: CONFIG.GOOGLE_RATING.value, reviewCount: CONFIG.GOOGLE_RATING.count };
   }
-  return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  // "<" escaped: a text of the menu can never close the tag.
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 export default defineConfig({

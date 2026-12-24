@@ -36,7 +36,7 @@ function show(dir) {
   const d = dlg();
   const it = items[index];
   const img = d.querySelector('[data-lb-img]');
-  const alt = PHOTOS[it.photo]?.alt?.[lang()] || '';
+  const alt = PHOTOS[it.photo]?.alt?.[lang()] || it.caption || '';
   const swap = () => {
     img.src = imgSrc(it.photo, 1400);
     img.alt = alt;
