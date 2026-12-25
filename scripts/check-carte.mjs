@@ -1,5 +1,5 @@
 // Stops the build when content/carte.json is not valid: the site online then stays as it is.
-// The restaurateur edits this file from "Ma carte" on locabey.com (repo HadyCloud/reservations, which owns the format).
+// The restaurateur edits this file in Locabey Editor (repo HadyCloud/locabey-editor, which owns the format).
 import { existsSync, readFileSync } from 'node:fs';
 import { z } from 'zod';
 

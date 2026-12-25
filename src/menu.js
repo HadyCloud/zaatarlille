@@ -1,13 +1,13 @@
-// The menu: content/carte.json. The restaurateur edits it from "Ma carte" on locabey.com (repo
-// HadyCloud/reservations): each publication there is a commit here, of this file and of public/carte-photos/ only.
-// It can also be edited by hand (prices in cents): the platform starts again from what is on GitHub.
+// The menu: content/carte.json. The restaurateur edits it in Locabey Editor (repo HadyCloud/locabey-editor): each
+// publication there is a commit here, of this file and of public/carte-photos/ only.
+// It can also be edited by hand (prices in cents): the editor starts again from what is on GitHub.
 // scripts/check-carte.mjs checks it at build time.
 import carte from '../content/carte.json';
 import MANIFEST from './manifest.json';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
-// Photos sent from locabey.com: name → files. The other ones are in the photo library (src/manifest.json).
+// Photos sent from Locabey Editor: name → files. The other ones are in the photo library (src/manifest.json).
 export const SENT_PHOTOS = {};
 
 const photoName = ({ small, large }) => {
