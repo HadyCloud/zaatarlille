@@ -31,7 +31,10 @@ export function formatTime(hhmm, lang) {
 export const esc = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export const CATS = ['manouche', 'fatayers', 'wraps', 'pizzas', 'desserts', 'boissons', 'boissons-chaudes'];
+// A text of the menu in this language, or undefined while its translation is missing or out of date.
+export const translation = (text, lang) => (text.stale?.includes(lang) ? undefined : text[lang]);
+export const menuText = (text, lang) => translation(text, lang) ?? text.fr;
+
 export const DEFAULT_FILTERS = Object.freeze({ cat: 'all', veg: false, q: '' });
 
 /**
@@ -48,7 +51,8 @@ export function filterMenu(menu, filters, lang = 'fr') {
       const items = s.items.filter((it) => {
         if (veg && !it.veg) return false;
         if (!tokens.length) return true;
-        const hay = norm([it.name, s.title, s.label?.[lang], s.label?.fr, it.desc?.[lang], it.desc?.fr, it.gloss?.[lang], it.gloss?.fr].join(' '));
+        const texts = [it.name, s.label, it.desc].filter(Boolean).flatMap((x) => [menuText(x, lang), x.fr]);
+        const hay = norm([s.title, ...texts].join(' '));
         return tokens.every((t) => hay.includes(t));
       });
       count += items.length;
@@ -56,10 +60,4 @@ export function filterMenu(menu, filters, lang = 'fr') {
     })
     .filter((s) => s.items.length);
   return { sections, count };
-}
-
-export function findItem(menu, ref) {
-  const [sid, iid] = ref.split('/');
-  const section = menu.sections.find((s) => s.id === sid);
-  return section?.items.find((i) => i.id === iid) || null;
 }

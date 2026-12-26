@@ -20,6 +20,13 @@ for (const [name, m] of Object.entries(manifest)) {
   if (!existsSync(file)) throw new Error(`missing ${file}`);
   assets[name] = dataUri(file, 'image/webp');
 }
+// Photos sent from Locabey Editor, under the name src/menu.js gives them.
+const carte = JSON.parse(readFileSync(join(ROOT, 'content/carte.json'), 'utf8'));
+for (const { photo } of carte.categories.flatMap((c) => c.items)) {
+  if (photo && !photo.small.startsWith('public/assets/')) {
+    assets[photo.small.replace('public/', '')] = dataUri(join(ROOT, photo.large), 'image/jpeg');
+  }
+}
 
 let html = readFileSync(join(DIST, 'index.html'), 'utf8');
 

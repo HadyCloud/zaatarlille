@@ -1,7 +1,8 @@
-import { CONFIG, MENU, REVIEWS, HERO_REEL } from '../data.js';
-import { t, lang } from '../i18n.js';
+import { CONFIG, REVIEWS, HERO_REEL } from '../data.js';
+import { MENU } from '../menu.js';
+import { t } from '../i18n.js';
 import { esc } from '../format.js';
-import { pic, ICON, links, hoursGroups, external, watermark } from '../util.js';
+import { pic, ICON, links, hoursGroups, external, watermark, menuHtml } from '../util.js';
 import { mapHTML, mountMap } from '../map.js';
 import { visitCardHTML } from '../visit.js';
 import { openLightbox } from '../lightbox.js';
@@ -111,17 +112,17 @@ function chef() {
 
 function envies() {
   const d = t();
-  const panels = MENU.sections.filter((s) => !s.id.startsWith('boissons')).map((s) => {
-    const label = s.label[lang()];
+  const panels = MENU.sections.filter((s) => !s.plain).map((s) => {
+    const label = menuHtml(s.label);
     const media = s.cover
       ? `<div class="env__media">${pic(s.cover, { sizes: '(min-width: 1024px) 64vw, 100vw' })}</div>`
       : `<div class="env__type" aria-hidden="true"><span class="za">ZA'</span><span class="script" lang="fr">${esc(s.script)}</span></div>`;
     return `<a class="env${s.cover ? '' : ' env--type'}" href="#/carte?cat=${s.id}" data-env>
       ${media}
-      <div class="env__side" aria-hidden="true"><span class="env__num">${s.num}</span><span class="env__vt">${esc(label)}</span></div>
+      <div class="env__side" aria-hidden="true"><span class="env__num">${s.num}</span><span class="env__vt">${label}</span></div>
       <div class="env__body">
         <span class="env__num">${s.num}</span>
-        <h3 class="env__title">${esc(label)}</h3>
+        <h3 class="env__title">${label}</h3>
         <span class="env__cta">${esc(d.common.discover)} ${ICON.arrow}</span>
       </div>
     </a>`;

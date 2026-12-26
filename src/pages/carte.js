@@ -1,7 +1,7 @@
-import { MENU } from '../data.js';
+import { MENU } from '../menu.js';
 import { t, lang } from '../i18n.js';
-import { esc, formatPrice, filterMenu, CATS, DEFAULT_FILTERS } from '../format.js';
-import { pic, ICON, links, imgSrc, external, watermark } from '../util.js';
+import { esc, formatPrice, filterMenu, menuText, DEFAULT_FILTERS } from '../format.js';
+import { pic, ICON, links, imgSrc, external, watermark, menuHtml } from '../util.js';
 import { openLightbox } from '../lightbox.js';
 import { gsap, Flip, ScrollTrigger, state, mq, reveals, magnetic, scrollToEl } from '../motion.js';
 
@@ -10,35 +10,35 @@ let filters = { ...DEFAULT_FILTERS };
 let pendingCat = 'all'; // ?cat= deep link: scroll to that section on arrival (the whole menu stays listed)
 
 const star = () => ICON.star();
-const catFromParams = (params) => (CATS.includes(params?.get('cat')) ? params.get('cat') : 'all');
+const catFromParams = (params) => (MENU.sections.some((s) => s.id === params?.get('cat')) ? params.get('cat') : 'all');
 
 function chip(s) {
   const d = t();
   const thumb = s.cover
     ? `<span class="chip__thumb">${pic(s.cover, { sizes: '44px', alt: '' })}</span>`
     : '<span class="chip__thumb" aria-hidden="true"><span class="chip__za">ZA\'</span></span>';
-  return `<button class="chip" type="button" data-cat="${s.id}" aria-pressed="false">${thumb}<span class="chip__num">${s.num}</span>${esc(s.label[lang()])}</button>`;
+  return `<button class="chip" type="button" data-cat="${s.id}" aria-pressed="false">${thumb}<span class="chip__num">${s.num}</span>${menuHtml(s.label)}</button>`;
 }
 
 function row(s, it) {
   const d = t().carte;
   const id = `${s.id}/${it.id}`;
-  const full = `${s.itemPrefix}${it.name}`.trim();
+  const full = `${s.itemPrefix}${menuText(it.name, lang())}`.trim();
   const photoBtn = (cls, inner) => `<button class="${cls}" type="button" data-open-photo aria-label="${esc(d.photoOf(full))}">${inner}</button>`;
-  const desc = it.desc?.[lang()];
-  const gloss = it.gloss?.[lang()];
-  const plain = s.id.startsWith('boissons'); // drinks: no photo column at all
-  const photo = plain ? null : it.photo;
-  const thumb = plain ? '' : photo ? photoBtn('row__thumb', pic(photo, { sizes: '44px', alt: '' })) : '<span class="row__thumb row__thumb--empty" aria-hidden="true"></span>';
-  return `<li class="row${photo ? ' has-thumb' : ''}${plain ? ' row--plain' : ''}" data-row="${id}"${photo ? ` data-photo="${photo}"` : ''}>
+  // "4 €", or several prices with their label: "L 12 € · XL 15 €".
+  const prices = it.prices.map((p) => `${p.label ? `${menuHtml(p.label)}&nbsp;` : ''}${formatPrice(p.amount / 100)}`).join(' · ');
+  const extras = it.addons.map((a) => `${menuHtml(a.name)} <span class="row__plus">+${formatPrice(a.amount / 100)}</span>`).join(' · ');
+  const photo = s.plain ? null : it.photo; // drinks: no photo column at all
+  const thumb = s.plain ? '' : photo ? photoBtn('row__thumb', pic(photo, { sizes: '44px', alt: '' })) : '<span class="row__thumb row__thumb--empty" aria-hidden="true"></span>';
+  return `<li class="row${photo ? ' has-thumb' : ''}${s.plain ? ' row--plain' : ''}" data-row="${id}"${photo ? ` data-photo="${photo}"` : ''}>
     <div class="row__line">
       ${thumb}
-      <span class="row__name">${esc(it.name)}</span>
+      <span class="row__name">${menuHtml(it.name)}</span>
       <span class="row__dots" aria-hidden="true"></span>
-      <span class="row__price">${formatPrice(it.price)}</span>
+      <span class="row__price${it.prices.length > 1 ? ' row__price--many' : ''}">${prices}</span>
     </div>
-    ${desc ? `<p class="row__desc">${esc(desc)}</p>` : ''}
-    ${gloss ? `<p class="row__gloss">${esc(gloss)}</p>` : ''}
+    ${it.desc ? `<p class="row__desc">${menuHtml(it.desc)}</p>` : ''}
+    ${extras ? `<p class="row__extras">${esc(d.extras)} ${extras}</p>` : ''}
   </li>`;
 }
 

@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════════
 //  ZA'ATAR — every editable fact lives in this file.
-//  Prices, hours, links, reviews, photo alt texts. Nothing else to touch.
+//  Hours, links, reviews, photo alt texts. The menu is in content/carte.json (see src/menu.js).
 // ═══════════════════════════════════════════════════════════════════════
 
 export const CONFIG = {
@@ -36,129 +36,6 @@ export const CONFIG = {
   siteUrl: '', // Set the production URL (https://…) for canonical + absolute OG links.
   year: 2026,
 };
-
-// Menu checked against the printed menu photos (2026-11-11), previously the Instagram story.
-// price: number in euros. veg: true only when obvious from the name.
-// gloss: optional one-line universal definition of the dish, never ingredients/allergens as fact.
-export const MENU = {
-  sections: [
-    {
-      id: 'manouche', num: 'I', pre: 'La', title: "Man'ouche", post: '',
-      script: 'La galette libanaise qui fait voyager',
-      label: { fr: "Man'ouche", en: "Man'ouche", es: "Man'ouche" },
-      cover: 'manoucheZaatar', itemPrefix: "Man'ouche ",
-      items: [
-        { id: 'zaatar', photo: 'menu_zaatar', desc: { fr: "Thym sauvage, sésame grillé et huile d'olive", en: "Wild thyme, toasted sesame and olive oil", es: "Tomillo silvestre, sésamo tostado y aceite de oliva" }, name: 'Zaatar', price: 4, veg: true },
-        { id: 'zaatar-fromage', photo: 'menu_zaatar_fromage', desc: { fr: "Thym sauvage et trio de fromages fondants", en: "Wild thyme and a trio of melting cheeses", es: "Tomillo silvestre y trío de quesos fundentes" }, name: 'Zaatar et fromage', price: 6, veg: true },
-        { id: 'zaatar-legumes', photo: 'menu_zaatar_legumes', desc: { fr: "Thym sauvage, concombres, tomates fraîches, olives et menthe", en: "Wild thyme, cucumbers, fresh tomatoes, olives and mint", es: "Tomillo silvestre, pepinos, tomates frescos, aceitunas y menta" }, name: 'Zaatar et légumes', price: 5, veg: true },
-        { id: 'zaatar-labneh', photo: 'menu_zaatar_labneh', desc: { fr: "Thym sauvage et labneh ultra crémeux", en: "Wild thyme and ultra-creamy labneh", es: "Tomillo silvestre y labneh ultracremoso" }, name: 'Zaatar et labneh', price: 5, veg: true },
-        { id: 'zaatar-labneh-legumes', photo: 'menu_zaatar_labneh_legumes', desc: { fr: "Le combo parfait : thym sauvage, labneh, concombres, tomates, olives et menthe", en: "The perfect combo: wild thyme, labneh, cucumbers, tomatoes, olives and mint", es: "El combo perfecto: tomillo silvestre, labneh, pepinos, tomates, aceitunas y menta" }, name: 'Zaatar labneh et légumes', price: 6, veg: true },
-        { id: 'labneh-sesame', photo: 'menu_labneh_sesame', desc: { fr: "Labneh, sésame blanc & noir, tomates, olives, sariette et filet d'huile d'olive", en: "Labneh, white & black sesame, tomatoes, olives, savory and a drizzle of olive oil", es: "Labneh, sésamo blanco y negro, tomates, aceitunas, ajedrea y un chorrito de aceite de oliva" }, name: 'Labneh sésame', price: 6.5, veg: true },
-        { id: 'jebne', photo: 'menu_jebne', desc: { fr: "Full fromage fondant", en: "Loaded with melting cheese", es: "Todo de queso fundente" }, name: 'Jebné', price: 5.5, veg: true },
-        { id: 'jebne-jambon', photo: 'menu_jebne_jambon', desc: { fr: "Full fromage fondant avec du jambon", en: "Loaded with melting cheese and ham", es: "Todo de queso fundente con jamón" }, name: 'Jebné et jambon', price: 8 },
-        { id: 'kechek', photo: 'menu_kechek', desc: { fr: "Fromage séché libanais, tomates & oignons", en: "Lebanese dried cheese, tomatoes & onions", es: "Queso seco libanés, tomates y cebollas" }, name: 'Kéchek', price: 5 },
-        { id: 'lahm-bi-ajin', photo: 'menu_lahm_bi_ajin', desc: { fr: "Viande hachée épicée & tomates. À twister avec un filet de citron et sauce piquante (optionnel)", en: "Spiced minced meat & tomatoes. Twist with a squeeze of lemon and hot sauce (optional)", es: "Carne picada especiada y tomates. Para exprimir con limón y salsa picante (opcional)" }, name: 'Lahm bi ajin', price: 5 },
-        { id: 'lahm-jebne', photo: 'menu_lahm_jebne', desc: { fr: "Viande hachée épicée & tomates avec du fromage fondant. À twister avec un filet de mélasse de grenade et sauce piquante (optionnel)", en: "Spiced minced meat & tomatoes with melting cheese. Twist with a drizzle of pomegranate molasses and hot sauce (optional)", es: "Carne picada especiada y tomates con queso fundente. Para aderezar con melaza de granada y salsa picante (opcional)" }, name: 'Lahm bi ajin et jebné', price: 6 },
-      ],
-    },
-    {
-      id: 'fatayers', num: 'II', pre: '', title: 'Fatayers & Beignets', post: '',
-      script: 'Amuse-gueule',
-      label: { fr: 'Fatayers & Beignets', en: 'Fatayers & Pastries', es: 'Fatayers y Buñuelos' },
-      cover: 'fatayers_plateau', itemPrefix: '',
-      items: [
-        { id: 'mini-pizza', photo: 'menu_mini_pizza', desc: { fr: "Dinde, fromage, olives", en: "Turkey, cheese, olives", es: "Pavo, queso, aceitunas" }, name: 'Mini pizza', price: 1.5 },
-        { id: 'mini-zaatar', photo: 'menu_mini_zaatar', desc: { fr: "Thym sauvage et huile d'olive", en: "Wild thyme and olive oil", es: "Tomillo silvestre y aceite de oliva" }, name: 'Mini zaatar', price: 1, veg: true },
-        { id: 'mini-fromage', photo: 'menu_mini_fromage', desc: { fr: "Chausson maison", en: "Homemade turnover", es: "Empanadilla casera" }, name: 'Mini fromage', price: 1, veg: true },
-        { id: 'mini-epinards', photo: 'menu_mini_epinards', desc: { fr: "Épinards, tomate, persil et oignons", en: "Spinach, tomato, parsley and onions", es: "Espinacas, tomate, perejil y cebolla" }, name: 'Mini épinards', price: 1, veg: true },
-        { id: 'sfiha', photo: 'menu_sfiha', desc: { fr: "Viande hachée et tomates", en: "Minced meat and tomatoes", es: "Carne picada y tomates" }, name: 'Sfiha', price: 1.5 },
-        { id: 'kebbe', desc: { fr: "Boulette de viande farcie", en: "Stuffed meatball", es: "Albóndiga rellena" }, name: 'Kebbé', price: 2, photo: 'menu_kebbe' },
-        { id: 'samboussek', desc: { fr: "Chausson à la viande", en: "Meat turnover", es: "Empanadilla de carne" }, name: 'Samboussek', price: 1.5, photo: 'menu_samboussek' },
-      ],
-    },
-    {
-      id: 'wraps', num: 'III', pre: 'Les', title: 'Wraps', post: '',
-      script: 'Roulés, grillés, dévorés',
-      label: { fr: 'Wraps', en: 'Wraps', es: 'Wraps' },
-      cover: 'wraps', itemPrefix: 'Wrap ',
-      items: [
-        { id: 'kafta', photo: 'menu_kafta', desc: { fr: "Viande hachée épicée, fromages, tomates, cornichons et mayo", en: "Spiced minced meat, cheeses, tomatoes, pickles and mayo", es: "Carne picada especiada, quesos, tomates, pepinillos y mayonesa" }, name: 'Kafta', price: 9 },
-        { id: 'soujouk', photo: 'menu_soujouk', desc: { fr: "Saucisse épicée, poivrons rouges, fromages, cornichons, tomates et mayo", en: "Spiced sausage, red peppers, cheeses, pickles, tomatoes and mayo", es: "Salchicha especiada, pimientos rojos, quesos, pepinillos, tomates y mayonesa" }, name: 'Soujouk', price: 9 },
-        { id: 'taouk', photo: 'menu_taouk', desc: { fr: "Poulet grillé, crème d'ail, fromage, tomates, cornichons et salade", en: "Grilled chicken, garlic cream, cheese, tomatoes, pickles and salad", es: "Pollo a la plancha, crema de ajo, queso, tomates, pepinillos y ensalada" }, name: 'Taouk', price: 9 },
-        { id: 'poulet-avocat', photo: 'menu_poulet_avocat', desc: { fr: "Poulet grillé, fromages, roquette, avocat, tomates et sauce maison", en: "Grilled chicken, cheeses, arugula, avocado, tomatoes and house sauce", es: "Pollo a la plancha, quesos, rúcula, aguacate, tomates y salsa de la casa" }, name: 'Poulet avocat', price: 10 },
-        { id: 'dinde-fromage', photo: 'menu_dinde_fromage', desc: { fr: "Dinde, fromages, salade, tomates, cornichons et sauce maison", en: "Turkey, cheeses, salad, tomatoes, pickles and house sauce", es: "Pavo, quesos, ensalada, tomates, pepinillos y salsa de la casa" }, name: 'Dinde et fromage', price: 9 },
-        { id: 'halloumi-pesto', photo: 'menu_halloumi_pesto', desc: { fr: "Halloumi grillé, pesto au basilic, olives, roquette et sauce maison", en: "Grilled halloumi, basil pesto, olives, arugula and house sauce", es: "Halloumi a la plancha, pesto de albahaca, aceitunas, rúcula y salsa de la casa" }, name: 'Halloumi pesto', price: 9, veg: true },
-      ],
-    },
-    {
-      id: 'pizzas', num: 'IV', pre: '', title: 'Pizzas', post: '',
-      script: 'Frais, Savoureux, Authentique',
-      label: { fr: 'Pizzas', en: 'Pizzas', es: 'Pizzas' },
-      cover: 'pizza_reine', itemPrefix: '',
-      items: [
-        { id: 'margherita', photo: 'menu_margherita', desc: { fr: "Sauce tomate cuisinée, mélange de fromages fondants et herbes aromatiques", en: "Cooked tomato sauce, melting cheese blend and aromatic herbs", es: "Salsa de tomate cocinada, mezcla de quesos fundentes y hierbas aromáticas" }, name: 'Margherita', price: 7, veg: true },
-        { id: 'reine', photo: 'menu_reine', desc: { fr: "Sauce tomate, fromage, fines tranches de jambon et champignons de Paris frais", en: "Tomato sauce, cheese, thin slices of ham and fresh button mushrooms", es: "Salsa de tomate, queso, finas lonchas de jamón y champiñones frescos" }, name: 'Reine', price: 9 },
-        { id: 'pepperoni', photo: 'menu_pepperoni', desc: { fr: "Sauce tomate, fromage et généreuses tranches de pepperoni bœuf", en: "Tomato sauce, cheese and generous slices of beef pepperoni", es: "Salsa de tomate, queso y generosas lonchas de pepperoni de ternera" }, name: 'Pepperoni', price: 9 },
-        { id: 'la-libanaise', photo: 'menu_la_libanaise', desc: { fr: "Sauce tomate, fromage, jambon, poivrons frais, olives noires et champignons", en: "Tomato sauce, cheese, ham, fresh peppers, black olives and mushrooms", es: "Salsa de tomate, queso, jamón, pimientos frescos, aceitunas negras y champiñones" }, name: 'La Libanaise', price: 9 },
-        { id: 'la-truffe', photo: 'menu_la_truffe', desc: { fr: "Base crème à la truffe noire, champignons émincés et fromage fondant", en: "Black truffle cream base, sliced mushrooms and melting cheese", es: "Base de crema de trufa negra, champiñones laminados y queso fundente" }, name: 'La Truffe', price: 9 },
-        { id: 'la-poulet', photo: 'menu_la_poulet', desc: { fr: "Poulet grillé mariné, oignons émincés et base fromage", en: "Marinated grilled chicken, sliced onions and cheese base", es: "Pollo a la plancha marinado, cebolla en juliana y base de queso" }, name: 'La Poulet', price: 9 },
-      ],
-    },
-    {
-      id: 'desserts', num: 'V', pre: 'Nos', title: 'Desserts', post: '',
-      script: 'Douceur obligatoire',
-      label: { fr: 'Desserts', en: 'Desserts', es: 'Postres' },
-      cover: 'dessert', itemPrefix: '',
-      items: [
-        { id: 'knefeh', photo: 'menu_knefeh', desc: { fr: "Fromage fondant, semoule dorée et sirop sucré", en: "Melting cheese, golden semolina and sweet syrup", es: "Queso fundente, sémola dorada y almíbar dulce" }, name: 'Knefeh', price: 7, veg: true },
-        { id: 'nutella', photo: 'menu_nutella', desc: { fr: "Nutella et éclats de noisettes", en: "Nutella and hazelnut pieces", es: "Nutella y trocitos de avellana" }, name: 'Nutella', price: 5, veg: true },
-      ],
-    },
-    {
-      id: 'boissons', num: 'VI', pre: '', title: 'Boissons', post: 'Froides',
-      script: 'Des couches de plaisir',
-      label: { fr: 'Boissons froides', en: 'Cold drinks', es: 'Bebidas frías' },
-      cover: null, itemPrefix: '',
-      items: [
-        { id: 'coca', name: 'Coca', price: 2.5, veg: true },
-        { id: 'coca-zero', name: 'Coca Zero', price: 2.5, veg: true },
-        { id: 'sprite', name: 'Sprite', price: 2.5, veg: true },
-        { id: 'fanta', name: 'Fanta', price: 2.5, veg: true },
-        { id: 'fuse-tea', name: 'Fuse Tea', price: 2.5, veg: true },
-        { id: 'schweppes-agrume', name: 'Schweppes agrume', price: 2.5, veg: true },
-        { id: 'laban-iran', name: 'Laban Iran', price: 3, veg: true },
-        { id: 'jus-pyramide', name: 'Jus Pyramide', price: 2, veg: true },
-        { id: 'jus-orange', name: "Jus d'orange", price: 3, veg: true },
-        { id: 'jus-ananas', name: "Jus d'ananas", price: 3, veg: true },
-        { id: 'jus-pomme', name: 'Jus de pomme', price: 3, veg: true },
-        { id: 'eau-plate', name: 'Eau plate 50cl', price: 2, veg: true },
-        { id: 'eau-gazeuse', name: 'Eau gazeuse 50cl', price: 2, veg: true },
-      ],
-    },
-    {
-      id: 'boissons-chaudes', num: 'VII', pre: '', title: 'Boissons', post: 'Chaudes',
-      script: 'Le plaisir chaud',
-      label: { fr: 'Boissons chaudes', en: 'Hot drinks', es: 'Bebidas calientes' },
-      cover: null, itemPrefix: '',
-      items: [
-        { id: 'cafe', name: 'Café', price: 2, veg: true },
-        { id: 'double-cafe', name: 'Double café', price: 3.5, veg: true },
-        { id: 'cafe-latte', name: 'Café latté', price: 3.5, veg: true },
-        { id: 'capuccino', name: 'Capuccino', price: 4, veg: true },
-        { id: 'deca', name: 'Déca', price: 2, veg: true },
-        { id: 'chocolat-chaud', name: 'Chocolat chaud', price: 4, veg: true },
-        { id: 'the', name: 'Thé', price: 2, veg: true },
-      ],
-    },
-  ],
-};
-
-// Home "Le Plat Signature": references into MENU (price always comes from MENU).
-export const SIGNATURE = [
-  { ref: 'manouche/zaatar-legumes', name: "Man'ouche Zaatar et légumes", photo: 'manoucheZaatar' },
-  { ref: 'manouche/lahm-jebne', name: 'Lahm bi ajin et jebné', photo: 'jebnelahme' },
-  { ref: 'wraps/soujouk', name: 'Wrap Soujouk', photo: 'wrapsoujoukjebne' },
-];
 
 // PLACEHOLDER — REPLACE WITH REAL GOOGLE REVIEWS
 // These are layout fillers, not real customer reviews. While `placeholder: true`,
