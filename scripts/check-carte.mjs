@@ -2,6 +2,7 @@
 // The restaurateur edits this file in Locabey Editor (repo HadyCloud/locabey-editor, which owns the format).
 import { existsSync, readFileSync } from 'node:fs';
 import { z } from 'zod';
+import { ALLERGEN_KEYS } from '../src/allergens.ts';
 
 const text = z.object({
   fr: z.string().min(1),
@@ -24,6 +25,7 @@ const item = z.object({
   prices: z.array(z.object({ label: text.optional(), amount })), // one price, or several ones with a label
   addons: z.array(z.object({ name: text, amount })).optional(),
   tags: z.array(z.enum(['vegetarian'])).optional(), // only for Google: suitableForDiet in vite.config.js
+  allergens: z.array(z.enum(ALLERGEN_KEYS)).optional(),
   photo: z.object({ small: photo, large: photo }).optional(),
   hidden: z.boolean().optional(), // sold out: not shown
 });

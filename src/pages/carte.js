@@ -1,3 +1,4 @@
+import { ALLERGEN_KEYS, ALLERGENS, ALLERGENS_NOTE, ALLERGENS_TITLE } from '../allergens.ts';
 import { MENU } from '../menu.js';
 import { t, lang } from '../i18n.js';
 import { esc, formatPrice, filterMenu, menuText, DEFAULT_FILTERS } from '../format.js';
@@ -20,6 +21,26 @@ function chip(s) {
   return `<button class="chip" type="button" data-cat="${s.id}" aria-pressed="false">${thumb}<span class="chip__num">${s.num}</span>${menuHtml(s.label)}</button>`;
 }
 
+const allergenIcon = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ALLERGENS[key].icon}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// The allergens of a dish, as icons: touching them shows their names.
+function allergens(keys) {
+  const names = keys.map((key) => esc(ALLERGENS[key][lang()]));
+  const icons = keys.map((key, i) => `<span title="${names[i]}">${allergenIcon(key)}<span>${names[i]}</span></span>`);
+  return `<details class="row__allergens"><summary aria-label="${ALLERGENS_TITLE[lang()]}: ${names.join(', ')}">${icons.join('')}</summary></details>`;
+}
+
+// At the end of the menu: what the icons mean. Nothing without any.
+function legend() {
+  const used = ALLERGEN_KEYS.filter((key) => MENU.sections.some((s) => s.items.some((it) => it.allergens.includes(key))));
+  if (!used.length) return '';
+  return `<section class="legend">
+          <h2 class="h legend__title">${ALLERGENS_TITLE[lang()]}</h2>
+          <ul>${used.map((key) => `<li>${allergenIcon(key)}${esc(ALLERGENS[key][lang()])}</li>`).join('')}</ul>
+          <p>${esc(ALLERGENS_NOTE[lang()])}</p>
+        </section>`;
+}
+
 function row(s, it) {
   const d = t().carte;
   const id = `${s.id}/${it.id}`;
@@ -37,7 +58,7 @@ function row(s, it) {
       <span class="row__dots" aria-hidden="true"></span>
       <span class="row__price${it.prices.length > 1 ? ' row__price--many' : ''}">${prices}</span>
     </div>
-    ${it.desc ? `<p class="row__desc">${menuHtml(it.desc)}</p>` : ''}
+    ${it.desc ? `<p class="row__desc">${menuHtml(it.desc)}</p>` : ''}${it.allergens.length ? allergens(it.allergens) : ''}
     ${extras ? `<p class="row__extras">${esc(d.extras)} ${extras}</p>` : ''}
   </li>`;
 }
@@ -97,7 +118,7 @@ export function render(route, reason) {
           <p class="body">${esc(c.emptyHint)}</p>
           <button class="btn" type="button" data-reset>${esc(c.reset)}</button>
         </div>
-        <p class="board__note">${star()}${esc(c.note)}</p>
+        ${legend()}<p class="board__note">${star()}${esc(c.note)}</p>
       </div>
     </section>`;
 }

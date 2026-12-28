@@ -2,6 +2,7 @@
 // publication there is a commit here, of this file and of public/carte-photos/ only.
 // It can also be edited by hand (prices in cents): the editor starts again from what is on GitHub.
 // scripts/check-carte.mjs checks it at build time.
+// content/carte-pdf.css is the look of the menu the restaurateur prints from there: this website does not use it.
 import carte from '../content/carte.json';
 import MANIFEST from './manifest.json';
 
@@ -37,6 +38,7 @@ export const MENU = {
         prices: i.prices,
         addons: i.addons ?? [],
         veg: i.tags?.includes('vegetarian'),
+        allergens: i.allergens ?? [],
         photo: i.photo && photoName(i.photo),
       })),
     })),
