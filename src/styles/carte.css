@@ -94,12 +94,23 @@
 .row__plus { white-space: nowrap; }
 .row__thumb--empty { background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
 .row__desc { margin-top: 4px; font: 400 0.97rem/1.45 var(--f-sans); color: var(--ink-soft, inherit); opacity: 0.85; }
-.row .row__extras, .row .row__desc { padding-inline-start: 56px; }
-.row--plain .row__extras, .row--plain .row__desc { padding-inline-start: 0; }
+.row__allergens { font: 400 0.97rem/1.45 var(--f-sans); color: var(--sage-deep); }
+.row__allergens summary { display: flex; flex-wrap: wrap; gap: 4px 12px; width: fit-content; margin-inline: -10px; padding: 8px 10px; list-style: none; cursor: pointer; }
+.row__allergens summary::-webkit-details-marker { display: none; }
+.row__allergens summary > span, .legend li { display: flex; align-items: center; gap: 6px; }
+.row__allergens span span { display: none; }
+.row__allergens[open] span span { display: inline; }
+.row__allergens svg, .legend svg { width: 19px; height: 19px; flex: none; color: var(--ember-ink); }
+.row .row__extras, .row .row__desc, .row .row__allergens { padding-inline-start: 56px; }
+.row--plain .row__extras, .row--plain .row__desc, .row--plain .row__allergens { padding-inline-start: 0; }
 .empty { display: none; justify-items: center; gap: 18px; text-align: center; padding: 96px 0 40px; }
 .empty.is-on { display: grid; }
 .empty .star { width: 36px; height: 36px; color: var(--ember-ink); }
 .empty__title { font-size: clamp(2.6rem, 5vw, 3.6rem); }
+.legend { display: grid; gap: 14px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); font: 400 1rem/1.5 var(--f-sans); color: var(--sage-deep); }
+.legend__title { font-size: clamp(2.2rem, 4vw, 2.8rem); color: var(--fg); }
+.legend ul { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+.legend + .board__note { margin-top: 14px; padding-top: 0; border-top: 0; }
 .board__note { display: flex; gap: 12px; align-items: flex-start; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); font: italic 300 1rem/1.5 var(--f-sans); color: var(--sage-deep); }
 .board__note .star { width: 14px; height: 14px; color: var(--ember-ink); margin-top: 0.3em; flex: none; }
 
