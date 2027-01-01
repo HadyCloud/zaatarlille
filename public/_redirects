@@ -1,0 +1,3 @@
+# The pages are hash routes: give the legal notice its usual address too.
+/mentions-legales /#/mentions-legales 302
+/mentions-legales/ /#/mentions-legales 302

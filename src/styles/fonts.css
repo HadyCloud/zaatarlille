@@ -1,0 +1,7 @@
+/* Fonts served by the site itself: with Google Fonts, every visitor's IP address went to Google. Licences: src/fonts/LICENSES.txt. */
+@font-face { font-family: 'Amatic SC'; src: url('../fonts/amatic-sc-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Antonio'; src: url('../fonts/antonio.woff2') format('woff2'); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('../fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Mrs Saint Delafield'; src: url('../fonts/mrs-saint-delafield.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }

@@ -1,0 +1,12 @@
+/* ═══ LEGAL NOTICE ════════════════════════════════════════════════════ */
+.legal h1 { margin-bottom: clamp(24px, 3.4vw, 44px); }
+.legal__block { display: grid; gap: 18px 48px; padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.legal__block .h { font-size: clamp(2.1rem, 3.6vw, 3.2rem); }
+.legal__body { display: grid; gap: 14px; min-width: 0; }
+.legal__body p { max-width: 64ch; }
+.legal__facts { display: grid; gap: 18px 40px; margin: 0; }
+.legal__facts dt { font: 600 0.72rem/1.2 var(--f-grot); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.legal__facts dd { margin: 0; overflow-wrap: anywhere; }
+.legal__facts a { text-underline-offset: 4px; }
+@media (min-width: 620px) { .legal__facts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .legal__block { grid-template-columns: 4fr 8fr; } }

@@ -89,7 +89,7 @@ function footerHTML() {
       <div class="footer__bottom">
         <p class="footer__signed">${esc(d.footer.signed)}</p>
         <div class="footer__tools"><div class="pillnav langs" role="group" aria-label="${esc(d.a11y.lang)}">${langButtons()}</div></div>
-        <p>${esc(d.footer.rights)}</p>
+        <p class="footer__legal"><span>${esc(d.footer.rights)}</span><a href="#/mentions-legales" data-nav="/mentions-legales">${esc(d.legal.link)}</a></p>
       </div>
     </div></div>`;
 }

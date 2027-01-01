@@ -177,6 +177,7 @@
 .reviews__head { display: grid; gap: clamp(40px, 6vw, 88px); align-items: center; margin-bottom: clamp(48px, 6vw, 88px); }
 .reviews__portrait { width: min(100%, 360px); aspect-ratio: 4 / 5; justify-self: center; }
 
+.reviews--solo .reviews__head { margin-bottom: 0; }
 .reviews__text { --gap: 1.4rem; }
 .reviews__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .mq { display: grid; gap: 16px; }
@@ -198,7 +199,6 @@ html.reduced .mq__track[aria-hidden='true'] { display: none; }
 :lang(en) .rcard__text::before, :lang(en) .rcard__text::after { content: none; }
 .rcard__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .rcard__author { font: 500 0.74rem/1 var(--f-grot); letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-deep); }
-.rcard__tag { font: 600 0.62rem/1 var(--f-grot); letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: var(--sesame); color: var(--forest); }
 .rcard__stars { color: var(--ember-ink); letter-spacing: 0.1em; }
 @media (min-width: 900px) {
   .reviews__head { grid-template-columns: 0.7fr 1.3fr; }

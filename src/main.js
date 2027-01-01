@@ -1,7 +1,9 @@
+import './styles/fonts.css';
 import './styles/base.css';
 import './styles/shell.css';
 import './styles/home.css';
 import './styles/carte.css';
+import './styles/mentions.css';
 
 import { initLang, setLang } from './i18n.js';
 import { initShell, renderShell } from './shell.js';

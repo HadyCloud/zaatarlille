@@ -33,22 +33,33 @@ export const CONFIG = {
     sun: [['10:00', '15:00']],
   },
   heroVideo: '', // Set to 'assets/hero.mp4' (file in public/assets/) to replace the photo reel with a video.
+  // Page #/mentions-legales. Sources: Annuaire des entreprises, BODACC and VIES, 2027-01-01, to be checked against a
+  // recent Kbis. A field left null shows between brackets on the page.
+  email: null,
+  legal: {
+    company: 'MAISON DU FOUR',
+    form: 'SAS',
+    capital: 10000,
+    siret: '100 382 985 00016',
+    rcs: 'RCS Lille Métropole 100 382 985',
+    vat: 'FR51 100382985',
+    publisher: 'Jalal Ghantous', // Represents the president, the company DUO GHANTOUS.
+    mediator: null, // Consumer mediator the restaurant has joined: { name, address, url }.
+    host: {
+      name: 'Cloudflare, Inc.',
+      address: '101 Townsend St., San Francisco, CA 94107, USA',
+      phone: { display: '+1 650 319 8930', tel: '+16503198930' },
+      url: 'https://www.cloudflare.com',
+    },
+  },
   siteUrl: '', // Set the production URL (https://…) for canonical + absolute OG links.
   year: 2026,
 };
 
-// PLACEHOLDER — REPLACE WITH REAL GOOGLE REVIEWS
-// These are layout fillers, not real customer reviews. While `placeholder: true`,
-// each card shows a visible "Avis d'exemple" tag so they can never pass for genuine.
-// Real review shape: { text: '…', author: 'Prénom I.', stars: 5 } (stars optional).
-export const REVIEWS = [
-  { placeholder: true, text: "La man'ouche zaatar, pliée encore chaude. Simple, et exactement ce qu'on voulait.", author: 'Camille R.' },
-  { placeholder: true, text: 'On a pris six sfihas pour la route. Il en restait deux en arrivant.', author: 'Yanis B.' },
-  { placeholder: true, text: 'Le wrap soujouk, bien grillé et généreux. On reviendra goûter le taouk.', author: 'Léa M.' },
-  { placeholder: true, text: 'Ça sent le pain chaud dès le trottoir de la rue des Postes.', author: 'Karim D.' },
-  { placeholder: true, text: 'Le knefeh encore tiède. Il faut goûter, vraiment.', author: 'Sarah L.' },
-  { placeholder: true, text: 'Accueil adorable, et les petits fatayers aux épinards partent vite.', author: 'Thomas V.' },
-];
+// Real Google reviews only, copied word for word: an invented review is a deceptive practice, even labelled as a sample.
+// While the list is empty, the section shows the rating and the button alone.
+// Shape: { text: '…', author: 'Prénom I.', stars: 5 } (stars optional).
+export const REVIEWS = [];
 
 // Photo library: alt text describes the food and the place, never the people.
 // pos = object-position focal point.

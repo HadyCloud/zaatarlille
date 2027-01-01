@@ -1,13 +1,14 @@
 import * as home from './pages/home.js';
 import * as carte from './pages/carte.js';
 import * as infos from './pages/infos.js';
+import * as mentions from './pages/mentions.js';
 import { CONFIG } from './data.js';
 import { t } from './i18n.js';
 import { setActive, closeOverlay, updateStatus } from './shell.js';
 import { gsap, ScrollTrigger, state, scrollToY, scrollToEl } from './motion.js';
 
-const PAGES = { '/': home, '/carte': carte, '/infos': infos };
-const KEYS = { '/': 'home', '/carte': 'carte', '/infos': 'infos' };
+const PAGES = { '/': home, '/carte': carte, '/infos': infos, '/mentions-legales': mentions };
+const KEYS = { '/': 'home', '/carte': 'carte', '/infos': 'infos', '/mentions-legales': 'mentions' };
 const main = document.getElementById('main');
 
 let cur = null;

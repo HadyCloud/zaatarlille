@@ -139,11 +139,10 @@ function envies() {
 }
 
 function reviewCard(r) {
-  const d = t();
   const stars = r.stars ? `<span class="rcard__stars" role="img" aria-label="${r.stars}/5">${'★'.repeat(r.stars)}</span>` : '';
   return `<figure class="rcard">
     <blockquote class="rcard__text" lang="fr">${esc(r.text)}</blockquote>
-    <figcaption class="rcard__foot"><span class="rcard__author">${esc(r.author)}</span>${stars}${r.placeholder ? `<span class="rcard__tag">${esc(d.common.sample)}</span>` : ''}</figcaption>
+    <figcaption class="rcard__foot"><span class="rcard__author">${esc(r.author)}</span>${stars}</figcaption>
   </figure>`;
 }
 
@@ -151,7 +150,7 @@ function reviews() {
   const d = t();
   const a = REVIEWS.map(reviewCard).join('');
   const b = [...REVIEWS].reverse().map(reviewCard).join('');
-  return `<section class="sec t-forest reviews" aria-labelledby="rev-title">
+  return `<section class="sec t-forest reviews${REVIEWS.length ? '' : ' reviews--solo'}" aria-labelledby="rev-title">
     <div class="wrap reviews__head">
       <div class="arch reviews__portrait shutter" data-reveal="img" data-cursor="view" data-photo="Portrait">${pic('Portrait', { sizes: '(min-width: 900px) 26vw, 80vw', attrs: 'data-speed="0.9"' })}</div>
       <div class="reviews__text stack">
@@ -162,10 +161,10 @@ function reviews() {
         </div>
       </div>
     </div>
-    <div class="mq" data-mq>
+    ${REVIEWS.length ? `<div class="mq" data-mq>
       <div class="mq__row"><div class="mq__track">${a}</div><div class="mq__track" aria-hidden="true">${a}</div></div>
       <div class="mq__row mq__row--rev" aria-hidden="true"><div class="mq__track">${b}</div><div class="mq__track">${b}</div></div>
-    </div>
+    </div>` : ''}
   </section>`;
 }
 

@@ -31,7 +31,7 @@ for (const { photo } of carte.categories.flatMap((c) => c.items)) {
 let html = readFileSync(join(DIST, 'index.html'), 'utf8');
 
 html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/(_app\/[^"]+\.css)"[^>]*>/g, (_, p) =>
-  `<style>${readFileSync(join(DIST, p), 'utf8')}</style>`);
+  `<style>${readFileSync(join(DIST, p), 'utf8').replace(/url\(\.\/([^)]+\.woff2)\)/g, (_u, f) => `url(${dataUri(join(DIST, '_app', f), 'font/woff2')})`)}</style>`);
 
 html = html.replace(/<script type="module"[^>]*src="\.\/(_app\/[^"]+\.js)"[^>]*><\/script>/g, (_, p) => {
   const js = readFileSync(join(DIST, p), 'utf8').replace(/<\/script/gi, '<\\/script');
