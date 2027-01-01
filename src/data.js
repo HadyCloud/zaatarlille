@@ -34,8 +34,8 @@ export const CONFIG = {
   },
   heroVideo: '', // Set to 'assets/hero.mp4' (file in public/assets/) to replace the photo reel with a video.
   // Page #/mentions-legales. Sources: Annuaire des entreprises, BODACC and VIES, 2027-01-01, to be checked against a
-  // recent Kbis. A field left null shows between brackets on the page.
-  email: null,
+  // recent Kbis. A field left null is hidden on the page.
+  email: 'boulangeriezaatar@gmail.com',
   legal: {
     company: 'MAISON DU FOUR',
     form: 'SAS',
@@ -44,7 +44,7 @@ export const CONFIG = {
     rcs: 'RCS Lille Métropole 100 382 985',
     vat: 'FR51 100382985',
     publisher: 'Jalal Ghantous', // Represents the president, the company DUO GHANTOUS.
-    mediator: null, // Consumer mediator the restaurant has joined: { name, address, url }.
+    mediator: null, // Consumer mediator the restaurant has joined, required by law: { name, address, url }.
     host: {
       name: 'Cloudflare, Inc.',
       address: '101 Townsend St., San Francisco, CA 94107, USA',

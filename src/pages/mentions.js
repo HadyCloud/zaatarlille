@@ -3,7 +3,7 @@ import { t } from '../i18n.js';
 import { esc } from '../format.js';
 import { gsap, reveals } from '../motion.js';
 
-// Publisher, host and the visitor's data. Every fact comes from CONFIG: a missing one shows as [FIELD].
+// Publisher, host and the visitor's data. Every fact comes from CONFIG: a missing one is hidden.
 const ltr = (text) => `<bdi dir="ltr">${esc(text)}</bdi>`;
 const link = (url, text) => `<a href="${esc(url)}">${ltr(text)}</a>`;
 const site = (url) => link(url, url.replace('https://', ''));
@@ -31,7 +31,7 @@ export function render() {
           [l.vat, ltr(legal.vat)],
           [l.director, esc(l.directorRole.replace('{name}', legal.publisher))],
           [l.phone, link(`tel:${phone.tel}`, phone.display)],
-          [l.email, email ? link(`mailto:${email}`, email) : ltr('[EMAIL]')],
+          ...(email ? [[l.email, link(`mailto:${email}`, email)]] : []),
         ]))}
         ${block('host', l.host, facts([
           [l.hostName, ltr(host.name)],
@@ -42,10 +42,10 @@ export function render() {
         ${block('ip', l.ip, texts(l.ipTexts))}
         ${block('data', l.data, texts([l.dataIntro, ...l.dataTexts]))}
         ${block('cookies', l.cookies, texts(l.cookiesTexts))}
-        ${block('reviews', l.reviews, texts([l.reviewsText]))}
-        ${block('mediation', l.mediation, texts([l.mediationText]) + facts([
-          [l.mediator, mediator ? `${ltr(mediator.name)}<br>${ltr(mediator.address)}<br>${site(mediator.url)}` : ltr('[MEDIATEUR]')],
-        ]) + texts([l.prevail]))}
+        ${block('reviews', l.reviews, texts([l.reviewsText, mediator ? '' : l.prevail]))}
+        ${mediator ? block('mediation', l.mediation, texts([l.mediationText]) + facts([
+          [l.mediator, `${ltr(mediator.name)}<br>${ltr(mediator.address)}<br>${site(mediator.url)}`],
+        ]) + texts([l.prevail])) : ''}
       </div>
     </div>`;
 }
